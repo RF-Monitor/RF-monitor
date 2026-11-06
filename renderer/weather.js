@@ -224,11 +224,11 @@ class WeatherMapRenderer{
 
 				// ---- 顯示颱風資訊 ----
 				
-				const htmlText = `<article class="typhoon-card ${tyno ? "" : "typhoon-card-td"}">
+				const htmlText = `<article class="typhoon-card ${tyno!="0" ? "" : "typhoon-card-td"}">
 					<div class="typhoon-card-heading">
 						<div>
-							<span class="typhoon-category">${tyno ? "颱風" : "熱帶性低氣壓"}編號 ${tyno ? tyno : tdno}</span>
-							<h3>${current.name} <small>${name}</small></h3>
+							<span class="typhoon-category">${tyno!="0" ? "颱風" : "熱帶性低氣壓"}編號 ${tyno!="0" ? tyno : tdno}</span>
+							<h3>${current.name} <small>${name!="0" ? name : ""}</small></h3>
 						</div>
 					</div>
 					<div class="typhoon-fix-time">最後更新時間：${current.time}</div>
