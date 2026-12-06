@@ -75,11 +75,11 @@ async function bootServices() {
   } = await import('./main/wsClient.mjs');
 
   // 啟動 NTP 同步
-  const { syncNTP } = await import('./main/ntp/ntp.mjs');
-  await syncNTP(); // App 啟動時先同步一次
+  const { syncTimeAndBroadcast } = await import('./main/ntp/ipcRouter.mjs');
+  await syncTimeAndBroadcast(); // App 啟動時先同步一次
   const ntpTimer = setInterval(async () => {
     try{
-      await syncNTP();
+      await syncTimeAndBroadcast();
     }catch(err){
       console.error('[NTP] 本輪同步失敗:', err.message);
     }

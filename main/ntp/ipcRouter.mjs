@@ -3,11 +3,7 @@ import { syncNTP, getNtpOffset, now } from './ntp.mjs';
 
 export function registerTimeIPC() {
 
-  ipcMain.handle('time:sync', async () => {
-    const offset = await syncNTP();
-    broadcastOffset(offset);
-    return offset;
-  });
+  ipcMain.handle('time:sync', syncTimeAndBroadcast);
 
   ipcMain.handle('time:getOffset', () => {
     return getNtpOffset();
@@ -23,4 +19,10 @@ function broadcastOffset(offset) {
   BrowserWindow.getAllWindows().forEach(win => {
     win.webContents.send('time:offsetChanged', offset);
   });
+}
+
+export async function syncTimeAndBroadcast() {
+  const offset = await syncNTP();
+  broadcastOffset(offset);
+  return offset;
 }
