@@ -10,6 +10,31 @@ import ui from './renderer/ui.js';
 import { formatShindoTitle, shindo2float } from './renderer/utils/shindo.js';
 import { emitConfigChange, onConfigChange } from './renderer/utils/configWatcher.js';
 
+
+/*----------NTP----------*/
+let ntpOffset = 0;
+let receivedOffset = false;
+
+window.time.onOffsetChanged((offset) => {
+	if (Number.isFinite(offset)) {
+		ntpOffset = offset;
+		receivedOffset = true;
+	}
+});
+
+try {
+	const offset = await window.time.getOffset();
+	if (!receivedOffset && Number.isFinite(offset)) {
+		ntpOffset = offset;
+	}
+} catch (err) {
+	console.warn('[NTP] 無法讀取初始 offset:', err);
+}
+
+function clockNow() {
+	return Date.now() + ntpOffset;
+}
+
 async function login(username, password){
 	return await window.auth.login(username, password);
 }
@@ -228,10 +253,6 @@ let EEWTWmanager = new EEWTWManager(map,locations,town_ID_list,town_line,L,{
 	}
 });
 let EEWJPmanager = new EEWJPManager(map,locations,town_ID_list,town_line,L,{});
-setInterval(async () => {
-	EEWTWmanager.tick(await window.time.now())
-	EEWJPmanager.tick(await window.time.now())
-},100)
 
 // RFPLUS manager
 let RFPLUSmanager = new RFPLUSManager(map,locations,town_ID_list,town_line,L,{
@@ -254,9 +275,13 @@ let RFPLUSmanager = new RFPLUSManager(map,locations,town_ID_list,town_line,L,{
 		}
 	}
 });
-setInterval(async () => {
-	RFPLUSmanager.tick(await window.time.now())
-},100)
+
+setInterval(() => {
+	const now = clockNow();
+	EEWTWmanager.tick(now);
+	EEWJPmanager.tick(now);
+	RFPLUSmanager.tick(now);
+}, 100);
 
 // PGA manager
 let PGAmanager = new pgaManager(map, L, {
@@ -386,7 +411,7 @@ window.ws.onEEWTW(async (data) => {
 	const [enable, enableAudio, now] = await Promise.all([
 		window.config.get("enable_eew_tw"),
 		window.config.get("enable_tw_eew_sound"),
-		window.time.now()
+		clockNow()
 	])
 	if(enable && (now - data.time) < 180000){
 		EEWTWmanager.handleAlert(cfg.user.lat,cfg.user.lon,data, {enableAudio});
@@ -395,7 +420,7 @@ window.ws.onEEWTW(async (data) => {
 window.ws.onEEWJP(async (data) => {
 	const [enable, now] = await Promise.all([
 		window.config.get("enable_eew_jp"),
-		window.time.now()
+		clockNow()
 	])
 	if(enable && (now - data.time) < 180000){
 		EEWJPmanager.handleAlert(cfg.user.lat,cfg.user.lon,data);
@@ -405,7 +430,7 @@ window.ws.onEEWTEST(async (data) => {
 	const [enable, enableAudio, now] = await Promise.all([
 		window.config.get("enable_eew_test"),
 		window.config.get("enable_tw_eew_sound"),
-		window.time.now()
+		clockNow()
 	])
 	if(enable && (now - data.time) < 180000){
 		EEWTWmanager.handleAlert(cfg.user.lat,cfg.user.lon,data, {enableAudio});
@@ -415,7 +440,7 @@ window.eq.onEEWsim(async (data) => {
 	const [enable, enableAudio, now] = await Promise.all([
 		window.config.get("enable_eew_tw"),
 		window.config.get("enable_tw_eew_sound"),
-		window.time.now()
+		clockNow()
 	])
 	const unit = data.type;
 	if(unit == "TWEEW" && (now - data.time) < 180000){
@@ -429,7 +454,7 @@ window.eq.onEEWsim(async (data) => {
 window.ws.onRFPLUS3(async (data) => {
 	const [enable, now] = await Promise.all([
 		window.config.get("enable_RFPLUS"),
-		window.time.now()
+		clockNow()
 	])
 	if(enable && (now - data.time) < 180000){
 		RFPLUSmanager.handleAlert(cfg.user.lat,cfg.user.lon,data);
@@ -497,7 +522,7 @@ window.ws.onPGA(async (data) => {
 window.ws.onTsunami(async (data) => {
 	const [enable, now] = await Promise.all([
 		window.config.get("enable_tsunami"),
-		window.time.now()
+		clockNow()
 	]);
 	if(!enable) return;
 		
@@ -572,7 +597,7 @@ document.getElementById("policy_link").addEventListener("click", () => {
 })
 
 //時間
-setInterval(async () => {
+setInterval(() => {
 	function formatTimestamp(timestamp) {
 		const date = new Date(timestamp);
 
@@ -585,7 +610,7 @@ setInterval(async () => {
 
 		return `${YYYY}-${MM}-${dd} ${hh}:${mm}:${ss}`;
 	}
-	document.getElementById("nowDiv").innerHTML = formatTimestamp(await window.time.now());
+	document.getElementById("nowDiv").innerHTML = formatTimestamp(clockNow());
 },1000)
 
 let closeBtn = document.querySelector('#setting');
