@@ -39,6 +39,14 @@
         }
       ]
     },
+    "appx": {
+      "applicationId": "RFEQ",
+      "identityName": "47132987.RFEQ",
+      "publisher": "CN=A6FBFEFD-C644-4301-BE73-DCA0989583F8",
+      "publisherDisplayName": "楊喚宇",
+      "displayName": "RFEQ",
+      "languages": ["zh-TW"]
+    },
     "linux": {
       "icon": "icon.png"
     }
