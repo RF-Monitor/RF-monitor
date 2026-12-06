@@ -70,7 +70,8 @@ var map = L.map('mapid', {
     attributionControl: false,
     zoomDelta: 0.1,
     minZoom: 3,
-    maxZoom: 16
+    maxZoom: 16,
+	preferCanvas: true
 }).setView([23.7, 120.924610], 8);
 
 var map2 = L.map('map2', {
