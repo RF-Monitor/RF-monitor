@@ -70,32 +70,33 @@ var map3 = L.map('map3', {
 
 // 地理資料
 var town_line = {};
-var town_ID_list = [];
-var country_geojson = {};
-
-await $.getJSON("json/TOWN_MOI.json", function (r) {
-	country_geojson = r;
-	for (let i = 0; i < r["features"].length; i++) {
-		town_line[r["features"][i]["properties"]["TOWNCODE"]] = r["features"][i]
-	}
-});
-//town_ID
-await $.getJSON("json/Town_ID.json", function (r) {
-	town_ID_list = r;
-})
-
 var country_list = ["基隆市", "臺北市", "新北市", "桃園市", "新竹縣", "新竹市", "苗栗縣", "臺中市", "彰化縣", "雲林縣", "嘉義縣", "嘉義市", "臺南市", "高雄市", "屏東縣", "臺東縣", "花蓮縣", "宜蘭縣", "澎湖縣", "金門縣", "連江縣", "南投縣"];
-var country_count = 0
 var geojson_list = {};
 
-$.ajaxSettings.async = false;
+function loadMapJSON(url) {
+	return $.ajax({ url, dataType: "json", async: true }).then(
+		data => data,
+		(_xhr, status, error) => {
+			throw new Error(`地圖資料載入失敗 ${url} (${error || status})`);
+		}
+	);
+}
 
-for (let i = 0; i < country_list.length; i++) {
-	country_count = i
-	await $.getJSON("json/countries/" + country_list[i] + ".json", function (r) {
-		geojson_list[country_list[country_count]] = r;
-	});
-};
+var [country_geojson, town_ID_list, ...countyGeoJSON] = await Promise.all([
+	loadMapJSON("json/TOWN_MOI.json"),
+	loadMapJSON("json/Town_ID.json"),
+	...country_list.map(county => loadMapJSON("json/countries/" + county + ".json"))
+]);
+
+for (const feature of country_geojson.features) {
+	town_line[feature.properties.TOWNCODE] = feature;
+}
+
+country_list.forEach((county, index) => {
+	geojson_list[county] = countyGeoJSON[index];
+});
+
+//panes
 
 //panes
 	map.createPane("RFPLUS_shindo_list_layer");
@@ -165,8 +166,6 @@ for (let i = 0; i < country_list.length; i++) {
 	map3.getPane('weather_warning_layers').style.zIndex = 430;
 	map3.getPane('weather_warning_layers2').style.zIndex = 435;
 	map3.getPane('typhoon_layer').style.zIndex = 440;
-
-  $.ajaxSettings.async = true;
 
 	//Layers
 	var eew_tw_shindo_list_layer = L.layerGroup().addTo(map);
