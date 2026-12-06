@@ -224,6 +224,7 @@ country_list.forEach((county, index) => {
 	var distributedLayer = L.layerGroup();
 
 // ----- managers ----- //
+// EEW managers
 let EEWTWmanager = new EEWTWManager(map,locations,town_ID_list,town_line,L,{
 	onNewAlert:async (alert) => {
 		Flasher.stop();
@@ -253,6 +254,8 @@ let EEWTWmanager = new EEWTWManager(map,locations,town_ID_list,town_line,L,{
 		}
 	}
 });
+
+// EEWJP manager
 let EEWJPmanager = new EEWJPManager(map,locations,town_ID_list,town_line,L,{});
 
 // RFPLUS manager
@@ -277,11 +280,30 @@ let RFPLUSmanager = new RFPLUSManager(map,locations,town_ID_list,town_line,L,{
 	}
 });
 
-setInterval(() => {
+// ----- 震度圓動畫 ----- //
+function tickAlerts() {
+	if (!EEWTWmanager.hasAlert() &&
+	    !EEWJPmanager.hasAlert() &&
+	    !RFPLUSmanager.hasAlert()) return;
+
 	const now = clockNow();
 	EEWTWmanager.tick(now);
 	EEWJPmanager.tick(now);
 	RFPLUSmanager.tick(now);
+}
+
+let lastFrameAt = performance.now();
+function animateAlerts() {
+	lastFrameAt = performance.now();
+	if (!document.hidden) tickAlerts();
+	requestAnimationFrame(animateAlerts);
+}
+requestAnimationFrame(animateAlerts);
+
+setInterval(() => {
+	if (document.hidden || performance.now() - lastFrameAt > 150) {
+		tickAlerts();
+	}
 }, 100);
 
 // PGA manager
