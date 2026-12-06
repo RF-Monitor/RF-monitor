@@ -199,7 +199,8 @@ class pgaMapRenderer{
         const { id, name, lat, lon, pga, shindo, pga_origin, cname, isOnline } = stationData;
         this.alert = shindo != "0";
         this.shakealert = shakealert;
-        let cusicon = this.getStationIcon(pga, shindo, shakealert, isOnline)
+        const iconOptions = this.getStationIconOptions(pga, shindo, shakealert, isOnline);
+        const cusicon = this.L.icon(iconOptions);
         let opacity = 1;
 		let toolTip = `<div>${name}</div>
                     <div>${cname}</div>
@@ -235,7 +236,6 @@ class pgaMapRenderer{
         const { id, name, lat, lon, pga, shindo, pga_origin, cname, isOnline } = stationData;
         this.alert = shindo != "0";
         this.shakealert = shakealert;
-        let cusicon = this.getStationIcon(pga, shindo, shakealert, isOnline)
         let opacity = 1;
 		let toolTip = `<div>${name}</div>
                     <div>${cname}</div>
@@ -251,15 +251,35 @@ class pgaMapRenderer{
             <div>已斷線</div>`
 		}
 
-        this.marker.setIcon(cusicon);
-        this.marker.setLatLng([lat, lon]);
-        this.marker.setTooltipContent(toolTip);
-        this.marker.setOpacity(opacity);
-        
-        this.circle.setLatLng([lat, lon]);
-        //this.circle.setRadius(circleRadius);
-        this.circle.setStyle({ color: this.shindo_color[shindo] });
-        this.circle.setStyle({opacity: opacity, fillOpacity: opacity});
+        const iconOptions = this.getStationIconOptions(pga, shindo, shakealert, isOnline);
+        const currentIcon = this.marker.getIcon().options;
+        if (currentIcon.iconUrl !== iconOptions.iconUrl ||
+            currentIcon.iconSize[0] !== iconOptions.iconSize[0] ||
+            currentIcon.iconSize[1] !== iconOptions.iconSize[1]) {
+            this.marker.setIcon(this.L.icon(iconOptions));
+        }
+
+        const currentPosition = this.marker.getLatLng();
+        if (currentPosition.lat !== Number(lat) || currentPosition.lng !== Number(lon)) {
+            this.marker.setLatLng([lat, lon]);
+            this.circle.setLatLng([lat, lon]);
+        }
+
+        if (this.marker.getTooltip().getContent() !== toolTip) {
+            this.marker.setTooltipContent(toolTip);
+        }
+
+        if (this.marker.options.opacity !== opacity) {
+            this.marker.setOpacity(opacity);
+        }
+
+        const color = this.shindo_color[shindo];
+        const circleOptions = this.circle.options;
+        if (circleOptions.color !== color ||
+            circleOptions.opacity !== opacity ||
+            circleOptions.fillOpacity !== opacity) {
+            this.circle.setStyle({ color, opacity, fillOpacity: opacity });
+        }
     }
 
     remove(){
@@ -271,15 +291,13 @@ class pgaMapRenderer{
     onFlashUpdate(state){
         if (!this.circle) return;
 
-        if (!this.alert || !this.shakealert) {
-            this.circle.setRadius(0);
-            return;
+        const radius = this.alert && this.shakealert && state ? 20000 : 0;
+        if (this.circle.getRadius() !== radius) {
+            this.circle.setRadius(radius);
         }
-
-        this.circle.setRadius(state ? 20000 : 0);
     }
 
-    getStationIcon(pga, shindo, shakealert, isOnline, size = 10) {
+    getStationIconOptions(pga, shindo, shakealert, isOnline, size = 10) {
         let iconUrl;
 
         if(!isOnline){
@@ -297,10 +315,7 @@ class pgaMapRenderer{
             }
         }
 
-        return L.icon({
-            iconUrl,
-            iconSize: [size, size]
-        });
+        return { iconUrl, iconSize: [size, size] };
     }
 }
 class pgaUI{
