@@ -150,7 +150,7 @@ async function bootServices() {
 
   /*----------檢查是否有更新----------*/
   console.log(app.isPackaged, config.get("enable_autoupdate"))
-  if(app.isPackaged && config.get("enable_autoupdate")){
+  if(app.isPackaged && !process.windowsStore && config.get("enable_autoupdate")){
     console.log("[autoUpdater]開始檢查更新")
     autoUpdater.checkForUpdates();
   }
