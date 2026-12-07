@@ -56,49 +56,105 @@
 		@media(max-width:760px){#page2 .report-list-panel{width:min(250px,calc(100% - 20px));}}
 		@media(max-width:520px){#page2 .report-list-panel{bottom:auto;max-height:calc(45% - 20px);}}
 		@media(prefers-reduced-motion:reduce){.report-list-row{transition:none;}}
+
+		#navbar.rfeq-topbar{
+			display:flex; align-items:center; justify-content:flex-start; flex-wrap:nowrap; gap:12px;
+			position:relative; height:42px; padding:0 12px; opacity:1;
+			color:#f4f7fb; background:#191d23; border-bottom:1px solid #303a46; z-index:11;
+		}
+		.rfeq-nav-brand{display:flex;align-items:center;gap:7px;flex:none;font-size:14px;font-weight:700;}
+		.rfeq-nav-brand img{width:22px;height:22px;border-radius:5px;}
+		.rfeq-nav-tabs{
+			position:relative;
+			display:grid;
+			grid-template-columns:repeat(3,minmax(0,1fr));
+			width:min(430px,53vw);
+			min-width:0;
+		}
+		.rfeq-nav-ink{
+			position:absolute;left:0;bottom:0;width:calc(100% / 3);height:2px;
+			background:#82caff;border-radius:2px;pointer-events:none;
+			transform:translateX(calc(var(--rfeq-tab, 0) * 100%));transition:transform 180ms ease;
+		}
+		.rfeq-topbar .rfeq-nav-tab,.rfeq-topbar .rfeq-nav-action{
+			min-width:0;padding:5px 8px;border:1px solid transparent;border-radius:7px;
+			background:transparent;color:#b9c6d3;font-size:12px;font-weight:600;line-height:18px;
+			white-space:nowrap;cursor:pointer;transition:background-color 140ms ease,color 140ms ease;
+		}
+		.rfeq-topbar .rfeq-nav-tab{overflow:hidden;text-overflow:ellipsis;}
+		.rfeq-topbar .rfeq-nav-tab:hover{
+			color:#eaf6ff;
+		}
+
+		.rfeq-topbar .rfeq-nav-tab[aria-current="page"]{
+			color:#eaf6ff;
+			font-weight:700;
+		}
+		.rfeq-topbar .rfeq-nav-action:hover{
+			background:#283442;
+			color:#fff;
+		}
+		.rfeq-topbar button:focus-visible{outline:2px solid #a4d6ff;outline-offset:-2px;}
+		.rfeq-nav-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none;}
+		.rfeq-topbar .rfeq-nav-action{border-color:#374350;background:#222b35;}
+		#navbar #ver{color:#9baabb;font-size:11px;white-space:nowrap;}
+		#navbar #ver:empty{display:none;}
+		.rfeq-topbar :is(.lang_ENG,.lang_CNS,.lang_JP){display:none;}
+		#page1 > .left{top:47px;}
+		@media(max-width:580px){
+			#navbar.rfeq-topbar{gap:6px;padding:0 6px;}
+			.rfeq-nav-tabs{width:auto;flex:1;}
+			.rfeq-nav-brand span,#navbar #ver{display:none;}
+			.rfeq-topbar .rfeq-nav-tab,.rfeq-topbar .rfeq-nav-action{padding-inline:4px;font-size:11px;}
+		}
+		@media(prefers-reduced-motion:reduce){
+			.rfeq-topbar .rfeq-nav-ink,.rfeq-topbar button{transition:none;}
+		}
+		.rfeq-topbar .rfeq-nav-tab:focus:not(:focus-visible){
+			outline:none;
+			box-shadow:none;
+		}
+		.rfeq-topbar .rfeq-nav-tab{
+			border:0;
+		}
 	</style>
 </head>
 
-<body style="background-color:#3C3C3C;height:calc(100% - 30px)">
+<body style="background-color:#3C3C3C;height:calc(100% - 42px)">
 
 	<div id="loading_intro" class="loading_intro">
 		<h1 id="loading_text" style="text-align: center;color: white;"><span id="loading_text"></span></p>
 	</div>
 	
-	<nav id="navbar" class="navbar">
-		<div onclick='' id="nav_eew" class="navitem">
-			<h5 align="center" class="lang_CNT" style="color: white;margin-bottom: 0;">地震即時資訊</h5>
-			<h5 align="center" class="lang_JP" style="color: white;margin-bottom: 0;">緊急地震速報</h5>
-			<h5 align="center" class="lang_ENG" style="color: white;margin-bottom: 0;">R-time earthquake info</h5>
-			<h5 align="center" class="lang_CNS" style="color: white;margin-bottom: 0;">地震即时资讯</h5>
+	<header id="navbar" class="rfeq-topbar">
+		<div class="rfeq-nav-brand"><img src="icon.png" alt=""><span>RFEQ</span></div>
+		<nav id="rfeq-nav-tabs" class="rfeq-nav-tabs" aria-label="主要導覽">
+			<button type="button" id="nav_eew" class="rfeq-nav-tab" aria-current="page" aria-controls="page1">
+				<span class="lang_CNT">地震即時資訊</span><span class="lang_ENG">Real-time earthquakes</span>
+				<span class="lang_CNS">地震即时资讯</span><span class="lang_JP">緊急地震速報</span>
+			</button>
+			<button type="button" id="nav_report" class="rfeq-nav-tab" aria-controls="page2">
+				<span class="lang_CNT">地震報告</span><span class="lang_ENG">Earthquake reports</span>
+				<span class="lang_CNS">地震报告</span><span class="lang_JP">地震情報</span>
+			</button>
+			<button type="button" id="nav_weather" class="rfeq-nav-tab" aria-controls="page3">
+				<span class="lang_CNT">天氣警特報</span><span class="lang_ENG">Weather warnings</span>
+				<span class="lang_CNS">天气警特报</span><span class="lang_JP">気象警報</span>
+			</button>
+			<span class="rfeq-nav-ink" aria-hidden="true"></span>
+		</nav>
+		<div class="rfeq-nav-actions">
+			<span id="ver"></span>
+			<button type="button" id="announcement" class="rfeq-nav-action">
+				<span class="lang_CNT">公告</span><span class="lang_ENG">Announcements</span>
+				<span class="lang_CNS">公告</span><span class="lang_JP">お知らせ</span>
+			</button>
+			<button type="button" id="setting" class="rfeq-nav-action">
+				<span class="lang_CNT">設定</span><span class="lang_ENG">Settings</span>
+				<span class="lang_CNS">设置</span><span class="lang_JP">設定</span>
+			</button>
 		</div>
-		<div onclick='' id="nav_report" class="navitem">
-			<h5 align="center" class="lang_CNT" style="color: white;margin-bottom: 0;">地震報告</h5>
-			<h5 align="center" class="lang_JP" style="color: white;margin-bottom: 0;">地震情報</h5>
-			<h5 align="center" class="lang_ENG" style="color: white;margin-bottom: 0;">Earthquake reports</h5>
-			<h5 align="center" class="lang_CNS" style="color: white;margin-bottom: 0;">地震报告</h5>
-		</div>
-		<div onclick='' id="nav_weather" class="navitem">
-			<h5 align="center" class="lang_CNT" style="color: white;margin-bottom: 0;">天氣警特報</h5>
-			<h5 align="center" class="lang_JP" style="color: white;margin-bottom: 0;">気象警報</h5>
-			<h5 align="center" class="lang_ENG" style="color: white;margin-bottom: 0;">Weather warnings</h5>
-			<h5 align="center" class="lang_CNS" style="color: white;margin-bottom: 0;">天气警特报</h5>
-		</div>
-		<span id="ver"></span>
-		<button class="btn_setting" id="setting">
-			<div class="lang_CNT">設定</div>
-			<div class="lang_ENG">settings</div>
-			<div class="lang_CNS">设置</div>
-			<div class="lang_JP">設定</div>
-		</button>
-
-		<button class="btn_announcement" id="announcement">
-			<div class="lang_CNT">公告</div>
-			<div class="lang_ENG">announcement</div>
-			<div class="lang_CNS">公告</div>
-			<div class="lang_JP">地震観測プログラムに参加する</div>
-		</button>
-	</nav>
+	</header>
 
 	<div id="page1" class='page' style="height: 100%;">
 		<div id="left" class='left'>
@@ -482,6 +538,27 @@
 		</div>
 	</div>
 </body>
+<script>
+	// Track the page shown by the existing renderer switchPage().
+	(() => {
+		const nav = document.getElementById('rfeq-nav-tabs');
+		const buttons = [...nav.querySelectorAll('.rfeq-nav-tab')];
+		const pages = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+
+		const observer = new MutationObserver(() => {
+			const active = pages.findIndex(page => page.style.display === 'flex');
+			if (active === -1) return;
+
+			nav.style.setProperty('--rfeq-tab', active);
+			buttons.forEach((button, index) => {
+				if (index === active) button.setAttribute('aria-current', 'page');
+				else button.removeAttribute('aria-current');
+			});
+		});
+
+		pages.forEach(page => observer.observe(page, { attributes: true, attributeFilter: ['style'] }));
+	})();
+</script>
 <script type="module" src="renderer.js"></script>
 </body>
 </html>
