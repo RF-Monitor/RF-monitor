@@ -338,8 +338,10 @@ class EEWJPUI {
         div.dataset.eewSource = "日本地震速報（NIED）";
         div.id = `eew-${alert.id}`;
         let reportNumText = `第${alert.report_num}報`;
-        if(alert.type == "eew-test"){
-            reportNumText = "測試"
+        if (String(alert.report_num) === "999") {
+            reportNumText = "演練報";
+        } else if (alert.type === "eew-test") {
+            reportNumText = "測試";
         }
         div.innerHTML = `
             
@@ -378,8 +380,10 @@ class EEWJPUI {
     update(alert) {
         if (!this.dom) this.init(alert);
         let reportNumText = `第${alert.report_num}報`;
-        if(alert.type == "eew-test"){
-            reportNumText = "測試"
+        if (String(alert.report_num) === "999") {
+            reportNumText = "演練報";
+        } else if (alert.type === "eew-test") {
+            reportNumText = "測試";
         }
         this.dom.innerHTML = `
             

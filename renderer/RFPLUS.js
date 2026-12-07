@@ -417,12 +417,18 @@ class RFPLUSUI {
         
     }
     init(alert) {
-        const container = document.getElementById("RFPLUS_list");
+        const container = document.getElementById("eew_list");
 
         const div = document.createElement("div");
         div.dataset.eewSource = "參與式地震預警（RFPLUS）";
         div.className = "RFPLUS";
         div.id = `eew-${alert.id}`;
+        let reportNumText = `第${alert.report_num}報`;
+        if (String(alert.report_num) === "999") {
+            reportNumText = "演練報";
+        } else if (alert.type === "eew-test") {
+            reportNumText = "測試";
+        }
         if(alert.type == "RFPLUS3" || alert.type == "eew-test"){
             /*
             div.innerHTML = `
@@ -485,7 +491,7 @@ class RFPLUSUI {
         }else{
             div.innerHTML = `
 					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${alert.report_num}報)</h4>
+						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${reportNumText}報)</h4>
 					</div>
 					<div class="RFPLUS_main_box">
 						<div style="width:70px">
@@ -512,7 +518,7 @@ class RFPLUSUI {
             `
             div.innerHTML = `
 					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${alert.report_num}報)</h4>
+						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${reportNumText}報)</h4>
 					</div>
 					<div class="RFPLUS_main_box">
 						<div style="width:70px">
@@ -545,10 +551,16 @@ class RFPLUSUI {
     }
     update(alert) {
         if (!this.dom) this.init(alert);
+        let reportNumText = `第${alert.report_num}報`;
+        if (String(alert.report_num) === "999") {
+            reportNumText = "演練報";
+        } else if (alert.type === "eew-test") {
+            reportNumText = "測試";
+        }
         if(alert.type == "RFPLUS3" || alert.type == "eew-test"){
             this.dom.innerHTML = `
 					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h5 style='color:white;background-color: orange; margin: 0;'><strong>RFPLUS警報(第${alert.report_num}報)</strong></h5>
+						<h5 style='color:white;background-color: orange; margin: 0;'><strong>RFPLUS警報(第${reportNumText}報)</strong></h5>
 					</div>
 					<div class="RFPLUS_main_box">
 						<div style="width:70px">
@@ -577,7 +589,7 @@ class RFPLUSUI {
         }else{
             this.dom.innerHTML = `
 					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h5 style='color:white;background-color: orange; margin: 0;'><strong>RFPLUS警報(第${alert.report_num}報)</strong></h5>
+						<h5 style='color:white;background-color: orange; margin: 0;'><strong>RFPLUS警報(第${reportNumText}報)</strong></h5>
 					</div>
 					<div class="RFPLUS_main_box">
 						<div style="width:70px">
