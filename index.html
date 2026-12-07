@@ -117,6 +117,95 @@
 		.rfeq-topbar .rfeq-nav-tab{
 			border:0;
 		}
+	
+		#eew-panel{
+			margin:0 5px 8px;
+			padding:8px;
+			color:#f4f7fb;
+			background:rgba(25,29,35,.96);
+			border:1px solid rgba(255,255,255,.13);
+			border-radius:12px;
+			box-shadow:0 6px 18px rgba(0,0,0,.28);
+		}
+		#eew_list{display:flex;flex-direction:column;gap:8px;}
+		#eew_list:empty{display:none;}
+		#eew_list:not(:empty) + .eew-empty{display:none;}
+		.eew-empty{
+			margin:0;padding:10px 8px;
+			color:#b9c6d3;font-size:13px;
+		}
+
+		#eew_list > div{
+			--eew-level:#7f8e9c;
+			--eew-ink:#101923;
+			display:grid;
+			grid-template-columns:minmax(0,1fr) auto;
+			grid-template-rows:auto auto;
+			min-width:0;margin:0;overflow:hidden;
+			background:#202831;
+			border:1px solid rgba(255,255,255,.13);
+			border-radius:9px;
+		}
+		#eew_list > div:has(img[src$="/0.png" i]){--eew-level:#7f8e9c;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/1.png" i]){--eew-level:#cfe3ee;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/2.png" i]){--eew-level:#3b8ad8;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/3.png" i]){--eew-level:#2da86a;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/4.png" i]){--eew-level:#e3c22f;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/5-.png" i]){--eew-level:#f2902b;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/5+.png" i],img[src$="/5%2B.png" i]){--eew-level:#e9581f;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/6-.png" i]){--eew-level:#d42b2b;--eew-ink:#101923;}
+		#eew_list > div:has(img[src$="/6+.png" i],img[src$="/6%2B.png" i]){--eew-level:#9c1b3e;--eew-ink:#fff;}
+		#eew_list > div:has(img[src$="/7.png" i]){--eew-level:#6c2b8e;--eew-ink:#fff;}
+
+		#eew_list > [data-eew-source]::before{
+			content:attr(data-eew-source);
+			grid-area:1 / 1 / 2 / 3;
+			min-width:0;padding:8px 10px;
+			background:var(--eew-level);color:var(--eew-ink);
+			font-size:12px;font-weight:800;
+		}
+		#eew_list :is(.eew_jp_status_box,.eew_tw_status_box,.RFPLUS_status_box){
+			grid-area:1 / 2 / 2 / 3;
+			align-self:center;
+			margin:0;padding:5px 8px 5px 0;
+			background:transparent !important;
+		}
+		#eew_list :is(.eew_jp_status_box,.eew_tw_status_box,.RFPLUS_status_box) > :is(h4,h5){
+			margin:0;padding:2px 5px;border-radius:4px;
+			background:rgba(0,0,0,.14) !important;
+			color:var(--eew-ink) !important;
+			font-size:10px;line-height:1.4;font-weight:700;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box){
+			grid-area:2 / 1 / 3 / 3;
+			display:grid;grid-template-columns:70px minmax(0,1fr);
+			align-items:center;gap:12px;padding:10px;
+			background:linear-gradient(130deg,color-mix(in srgb,var(--eew-level) 23%,#202831),#202831 75%);
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) > div{
+			width:auto !important;margin:0 !important;min-width:0;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) img{
+			display:block;width:62px !important;height:auto;margin:4px auto 0;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) h4{
+			margin:0;color:#f4f7fb;font-size:17px;font-weight:750;overflow-wrap:anywhere;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) h6{
+			margin:3px 0 0;color:#c3cfdb !important;font-size:11px;line-height:1.35;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) > div:first-child > h6:not(.lang_CNT){
+			display:none;
+		}
+		#eew_list :is(.eew_jp_main_box,.eew_tw_main_box,.RFPLUS_main_box) > div:nth-child(2) > div:first-child::before{
+			content:"震央";display:block;color:#c3cfdb;font-size:10px;
+		}
+		#eew_list :is(.eew_jp_maindown,.eew_tw_maindown,.RFPLUS3_maindown){
+			margin-top:7px;padding-top:5px;gap:6px;border-top:1px solid rgba(255,255,255,.13);
+		}
+		#eew_list :is(.eew_jp_maindown,.eew_tw_maindown,.RFPLUS3_maindown) h4{
+			color:#d8ebff;font-size:13px;font-variant-numeric:tabular-nums;
+		}
 	</style>
 </head>
 
@@ -159,33 +248,11 @@
 	<div id="page1" class='page' style="height: 100%;">
 		<div id="left" class='left'>
 			<!--地震速報-->
-			<div class="eew_jp">
-				<div class="eew_jp_title_box">
-					<h5 class='lang_CNT' style="color:white ;"><strong>日本地震速報(NIED)</strong></h5>
-				</div>
-				<div id="eew_jp_list" class="eew_tw_list">
-				</div>
-			</div>
-			<div class="eew_tw">
-				<div class="eew_tw_title_box">
-					<h5 class='lang_CNT' style="color:white ;"><strong>臺灣地震速報(CWA)</strong></h5>
-				</div>
-				<div id="eew_tw_list" class="eew_tw_list">
-				</div>
-			</div>
-			<!--RFEQ地震預警-->
+			<section id="eew-panel" aria-label="地震速報">
+				<div id="eew_list"></div>
+				<p class="eew-empty">目前沒有地震速報</p>
+			</section>
 			<div class="RF" style="display: block;">
-				<div class="RF_title">
-					<!--<h4><span id="RF_title"></span></h4>-->
-					<h5 class="lang_CNT" style="color:white ;"><strong>臺灣地震速報(RFEQ)</strong></h5>
-					<h5 class="lang_ENG" style="color:white ;"><strong>Taiwan EEW(RFEQ)</strong></h5>
-					<h5 class="lang_CNS" style="color:white ;"><strong>台湾地震预警(RFEQ)</strong></h5>
-					<h5 class="lang_JP" style="color:white ;"><strong>緊急地震速報(台湾RFEQ)</strong></h5>
-				</div>
-				<div id="RFPLUS_list">
-					
-				</div>
-
 				<!--RF-sensor alert list-->
 				<div class="RF_list">
 					<h4 id="RF_status" style="color:white ;display: block;padding: 3px;margin: 0;"></h4>

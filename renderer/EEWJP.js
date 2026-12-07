@@ -332,9 +332,10 @@ class EEWJPUI {
     }
     init(alert) {
         // UI
-        const container = document.getElementById("eew_jp_list");
+        const container = document.getElementById("eew_list");
 
         const div = document.createElement("div");
+        div.dataset.eewSource = "日本地震速報（NIED）";
         div.id = `eew-${alert.id}`;
         let reportNumText = `第${alert.report_num}報`;
         if(alert.type == "eew-test"){

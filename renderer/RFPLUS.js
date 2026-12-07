@@ -420,6 +420,7 @@ class RFPLUSUI {
         const container = document.getElementById("RFPLUS_list");
 
         const div = document.createElement("div");
+        div.dataset.eewSource = "參與式地震預警（RFPLUS）";
         div.className = "RFPLUS";
         div.id = `eew-${alert.id}`;
         if(alert.type == "RFPLUS3" || alert.type == "eew-test"){

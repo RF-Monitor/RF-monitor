@@ -387,9 +387,10 @@ class EEWTWUI {
     }
     init(alert) {
         // UI
-        const container = document.getElementById("eew_tw_list");
+        const container = document.getElementById("eew_list");
 
         const div = document.createElement("div");
+        div.dataset.eewSource = "臺灣地震速報（CWA）";
         div.id = `eew-${alert.id}`;
         let reportNumText = `第${alert.report_num}報`;
         if(alert.type == "eew-test"){
