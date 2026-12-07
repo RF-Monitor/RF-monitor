@@ -15,7 +15,47 @@
 	<!--<script src="js/main/utility.js"></script>-->
 	<script src="js/main/ui.js"></script>
 	<style>
-		
+		#page2 .report-list-panel{
+			position:absolute; top:48px; right:10px; bottom:12px; z-index:10;
+			width:min(264px, calc(100% - 20px)); display:flex; flex-direction:column;
+			color:#f4f7fb; background:rgba(25,29,35,.96);
+			border:1px solid rgba(255,255,255,.13); border-radius:12px; overflow:hidden;
+			box-shadow:0 10px 32px rgba(0,0,0,.38);
+		}
+		.report-list-panel .weather-panel-header h2{font-size:17px;}
+		.report-list-items{
+			overflow-y:auto;
+			min-height:0;
+			padding:8px;
+			scrollbar-width:none;
+		}
+		.report-list-items::-webkit-scrollbar{display:none;}
+		.report-list-status{margin:0; padding:7px 12px; color:#bac6d2; font-size:12px;}
+		.report-list-status:empty{display:none;}
+		.report-list-row{
+			position:relative; display:grid; width:100%; min-width:0; text-align:left;
+			grid-template-columns:36px minmax(0,1fr) auto; column-gap:8px; row-gap:4px;
+			align-items:center; padding:9px 8px 9px 10px; margin:0 0 6px; color:inherit;
+			background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09);
+			border-radius:8px; cursor:pointer;
+			transition:background-color 140ms ease,border-color 140ms ease;
+		}
+		.report-list-row:last-child{margin-bottom:0;}
+		.report-list-row:hover,.report-list-row[aria-pressed="true"]{background:#293847;border-color:#5e87a6;}
+		.report-list-row:focus-visible{outline:2px solid #a4d6ff;outline-offset:-2px;}
+		.report-list-badge{
+			grid-row:span 2; display:grid; place-items:center; width:34px; height:34px;
+			background:#252e39; border-radius:7px; color:#f4f7fb; font-weight:700;
+		}
+		.report-list-badge img{grid-area:1/1;width:100%;height:100%;border-radius:inherit;}
+		.report-list-place{font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;}
+		.report-list-mag{color:#aed7ff;font-size:14px;font-weight:700;text-align:right;}
+		.report-list-time,.report-list-depth{color:#b9c6d3;font-size:11px;line-height:1.3;}
+		.report-list-depth{text-align:right;}
+		.report-list-mag,.report-list-time,.report-list-depth{font-variant-numeric:tabular-nums;}
+		@media(max-width:760px){#page2 .report-list-panel{width:min(250px,calc(100% - 20px));}}
+		@media(max-width:520px){#page2 .report-list-panel{bottom:auto;max-height:calc(45% - 20px);}}
+		@media(prefers-reduced-motion:reduce){.report-list-row{transition:none;}}
 	</style>
 </head>
 
@@ -308,18 +348,19 @@
 		<div class='center'>
 			<div id='map2' class="map"></div>
 		</div>
-		<!--地震報告-->
-		<div class='right'>
-			<div class='earthquake_list_title'>
-				<h4 class="lang_CNT" style='color:white;padding-left: 5px;'><strong>地震報告</strong></h4>
-				<h4 class="lang_ENG" style='color:white;padding-left: 5px;'><strong>Earthquake report</strong></h4>
-				<h4 class="lang_CNS" style='color:white;padding-left: 5px;'><strong>地震报告</strong></h4>
-				<h4 class="lang_JP" style='color:white;padding-left: 5px;'<strong>地震情報</strong>></h4>
-			</div>
-			<div class="earthquake_list">
-				<span id='earthquakeInfo'></span>
-			</div>
-		</div>
+		<section class="report-list-panel" aria-label="地震報告列表">
+			<header class="weather-panel-header">
+				<div>
+					<p class="weather-eyebrow">CWA EARTHQUAKE REPORTS</p>
+					<h2 class="lang_CNT">地震報告</h2>
+					<h2 class="lang_ENG">Earthquake reports</h2>
+					<h2 class="lang_CNS">地震报告</h2>
+					<h2 class="lang_JP">地震情報</h2>
+				</div>
+			</header>
+			<p id="report-list-status" class="report-list-status" role="status">等待地震報告…</p>
+			<div id="earthquakeInfo" class="report-list-items"></div>
+		</section>
 		<!--檢視地震報告 右側-->
 		<div id="report_details" class="report_discription">
 			<div class="report_discription_inside">
