@@ -340,6 +340,7 @@ class pgaUI{
         const now = pga.time;
         // 找最大震度
         let maxShindo = "0";
+        let maxPGA = 0;
         let station_count = 0;
         let station_count_online = 0;
         let topStations = [];
@@ -371,6 +372,10 @@ class pgaUI{
                 maxShindo = stationData.shindo;
             }
 
+            if(maxPGA < stationData.pga){
+                maxPGA = stationData.pga;
+            }
+
             // 收集在線且震度 > 0 的測站
             if (stationData.isOnline && this.shindo2float(stationData.shindo) > 0) {
                 topStations.push({
@@ -391,6 +396,8 @@ class pgaUI{
         document.getElementById("max_shindo_img").innerHTML = `
         <img src='shindo_icon/selected/${maxShindo}.png' class='max_shindo_img'>
         `
+
+        document.getElementById("max_pga").textContent = `${maxPGA} gal`;
 
         //最大震度音效(當最大震度上升時)
         if(this.shindo2float(maxShindo) > this.shindo2float(this.maxShindo) && shakealert){
