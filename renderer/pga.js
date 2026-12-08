@@ -340,7 +340,6 @@ class pgaUI{
         const now = pga.time;
         // 找最大震度
         let maxShindo = "0";
-        let maxPGA = 0;
         let station_count = 0;
         let station_count_online = 0;
         let topStations = [];
@@ -371,10 +370,6 @@ class pgaUI{
             if(this.shindo2float(maxShindo) < this.shindo2float(stationData.shindo)){
                 maxShindo = stationData.shindo;
             }
-            // 本站PGA大於當前最大PGA
-            if(maxPGA < stationData.pga){
-                maxPGA = stationData.pga;
-            }
 
             // 收集在線且震度 > 0 的測站
             if (stationData.isOnline && this.shindo2float(stationData.shindo) > 0) {
@@ -396,10 +391,6 @@ class pgaUI{
         document.getElementById("max_shindo_img").innerHTML = `
         <img src='shindo_icon/selected/${maxShindo}.png' class='max_shindo_img'>
         `
-        // 顯示最大PGA
-        document.getElementById("max_pga").innerHTML = `
-        ${maxPGA} gal
-        `
 
         //最大震度音效(當最大震度上升時)
         if(this.shindo2float(maxShindo) > this.shindo2float(this.maxShindo) && shakealert){
@@ -412,47 +403,36 @@ class pgaUI{
         // 顯示測站數
         document.getElementById('stations_count_online').innerHTML = `${station_count_online}/${station_count}`;
 
-        //若shakealert 顯示前六名測站
+        const status = document.getElementById("RF_status");
+        const list = document.getElementById("RF_list_1");
         if(shakealert){
-            topStations.sort((a, b) => {
-                return this.shindo2float(b.shindo) - this.shindo2float(a.shindo);
+            topStations.sort((a, b) => this.shindo2float(b.shindo) - this.shindo2float(a.shindo));
+
+            const isStrong = this.shindo2float(maxShindo) >= 4;
+            status.textContent = isStrong ? "強震檢測" : "震動檢測";
+            status.dataset.state = isStrong ? "strong" : "motion";
+
+            const rows = topStations.slice(0, 6).map((station, index) => {
+                const heading = index === 0 ? "h3" : "h5";
+                const row = document.createElement("div");
+                row.className = "RF_item";
+
+                const icon = document.createElement("img");
+                icon.src = "shindo_icon/selected/" + station.shindo + ".png";
+                icon.alt = "震度 " + station.shindo;
+                icon.height = index === 0 ? 60 : 30;
+
+                const name = document.createElement(heading);
+                name.textContent = station.cname;
+                row.append(icon, name);
+                return row;
             });
-
-            // 取前六名
-            topStations = topStations.slice(0, 6);
-
-            if(this.shindo2float(maxShindo) >= 4){
-                document.getElementById("RF_status").innerHTML = "強震檢測";
-                document.getElementById("RF_status").style.backgroundColor = "red";
-            }else{
-                document.getElementById("RF_status").innerHTML = "搖晃檢測";
-                document.getElementById("RF_status").style.backgroundColor = "orange";
-            }
-
-            // 顯示前六名測站
-            let htmlText = ""
-            let first = true
-            for(const station of topStations){
-                if(first){
-                    htmlText += `<div class="RF_item">
-                                <img src='shindo_icon/selected/${station.shindo}.png' height='60px'>
-                                <h3 style='color: white; margin-left: 5px;'>${station.cname}</h3>
-                            </div>`;
-                    first = false;
-                }else{
-                    htmlText += `<div class="RF_item">
-                                <img src='shindo_icon/selected/${station.shindo}.png' height='30px'>
-                                <h5 style='color: white; margin-left: 5px;'>${station.cname}</h5>
-                            </div>`;
-                }
-            }
-            document.getElementById("RF_list_1").innerHTML = htmlText;
+            list.replaceChildren(...rows);
         }else{
             this.maxShindo = "0";
-
-            document.getElementById("RF_status").innerHTML = "";
-            document.getElementById("RF_status").style.backgroundColor = "#3c3c3c";
-            document.getElementById("RF_list_1").innerHTML = "";
+            status.textContent = "";
+            delete status.dataset.state;
+            list.innerHTML = '<p class="pga-empty">目前沒有檢測到地震</p>';
         }
     }
 
