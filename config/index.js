@@ -3,12 +3,12 @@ const fs = require('fs');
 const path = require('path');
 const defaults = require('./defaults');
 const config = require("./config");
-const configFolderPath = path.join(__dirname, '../../../../RF-Monitor_config/')
-const configFilePath = path.join(__dirname, '../../../../RF-Monitor_config/config.json')
+const configFolderPath = path.join(process.env.LOCALAPPDATA, 'Programs', 'RF-Monitor_config')
+const configFilePath = path.join(configFolderPath, 'config.json')
 
 /*----------創建config資料夾----------*/
 if (!fs.existsSync(configFolderPath)){
-  fs.mkdirSync(configFolderPath);
+  fs.mkdirSync(configFolderPath, { recursive: true })
 }
 /*----------創建config檔案----------*/
 /*
@@ -22,8 +22,8 @@ console.log("server url:",storage.getItem('server_url'));
 
 /*----------config檔案損毀處理----------*/
 function repairIfBroken() {
-    const fileAPath = path.join(__dirname, '../../../../RF-Monitor_config/config.json');
-    const fileBPath = path.join(__dirname, '../../../../RF-Monitor_config/config_backup.json');
+    const fileAPath = path.join(configFolderPath, 'config.json');
+    const fileBPath = path.join(configFolderPath, 'config_backup.json');
     if (storage.getItem('server_url') === null) {
     console.log("config.json is broken,using backup file.")
     // 删除文件A
@@ -40,8 +40,8 @@ function applyDefaults(){
 }
 function backupConfig() {
     /*----------備份config.json----------*/
-    const sourcePath = path.join(__dirname, '../../../../RF-Monitor_config/config.json');
-    const destinationPath = path.join(__dirname, '../../../../RF-Monitor_config/config_backup.json');
+    const sourcePath = path.join(configFolderPath, 'config.json');
+    const destinationPath = path.join(configFolderPath, 'config_backup.json');
 
     fs.copyFileSync(sourcePath, destinationPath);
     console.log('File copied to config_backup.json successfully.');
