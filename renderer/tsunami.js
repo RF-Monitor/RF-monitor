@@ -71,9 +71,10 @@ export class TsunamiManager {
 
     renderColor(data) {
         const color = this.colorMap[data.report_color];
+        document.getElementById("tsunami").style.setProperty("--tsunami-accent", color);
         document.getElementById("tsunami_color").style.backgroundColor = color;
         document.getElementById("tsunami_type_color").style.color =
-            color === "yellow" ? "black" : "white";
+            color === "red" ? "white" : "#101923";
     }
 
     renderForecast(data) {

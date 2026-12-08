@@ -1194,34 +1194,39 @@
 			</div>
 			<!--海嘯-->
 			<div id="tsunami" class="tsunami" style="display: none;">
-				<div id="tsunami_color" class="tsunami_title" style="background-color: yellowgreen;">
-					<h4 id="tsunami_type_color" style="color: white;"><strong><span id="tsunami_type"></span>(<span id="tsunami_reportNum"></span>)</strong></h4>
-				</div>
-				<div class="tsunami_content">
-					<h4>震央:<span id="tsunami_epicenter"></span></h4>
-					<h4>M<span id="tsunami_magnitude"></span></h4>
-					<div id="tsunami_forecast">
-						<div id="tsunami_N_color" style="border-left: solid 4px;">
-							<h6>北部沿海:<span id="tsunami_N">0公尺</span></h6>
-						</div>
-						<div id="tsunami_EN_color" style="border-left: solid 4px;">
-							<h6>東北部沿海:<span id="tsunami_EN">0公尺</span></h6>
-						</div>
-						<div id="tsunami_W_color" style="border-left: solid 4px;">
-							<h6>海峽沿海:<span id="tsunami_W">0公尺</span></h6>
-						</div>
-						
-						<div id="tsunami_E_color" style="border-left: solid 4px;">
-							<h6>東部沿海:<span id="tsunami_E">0公尺</span></h6>
-						</div>
-						<div id="tsunami_ES_color" style="border-left: solid 4px;">
-							<h6>東南部沿海:<span id="tsunami_ES">0公尺</span></h6>
-						</div>
-						<div id="tsunami_WS_color" style="border-left: solid 4px;">
-							<h6>西南部沿海:<span id="tsunami_WS">0公尺</span></h6>
-						</div>
+				<div class="tsunami_card">
+					<div id="tsunami_color" class="tsunami_title" style="background-color: yellowgreen;">
+						<h4 id="tsunami_type_color" style="color: white;"><span id="tsunami_type"></span><span id="tsunami_reportNum"></span></h4>
 					</div>
-					<p id="tsunami_moreInfo" style="cursor: pointer;">點此瞭解更多海嘯資訊</p>
+					<div class="tsunami_content">
+						<div class="tsunami_summary">
+							<div><small>震央</small><strong id="tsunami_epicenter"></strong></div>
+							<span class="tsunami_mag">M<span id="tsunami_magnitude"></span></span>
+						</div>
+						<div id="tsunami_forecast">
+							<p class="tsunami_forecast_label">沿海預估浪高</p>
+							<div id="tsunami_N_color" style="border-left: solid 4px;">
+								<h6>北部沿海<span id="tsunami_N">0公尺</span></h6>
+							</div>
+							<div id="tsunami_EN_color" style="border-left: solid 4px;">
+								<h6>東北部沿海<span id="tsunami_EN">0公尺</span></h6>
+							</div>
+							<div id="tsunami_W_color" style="border-left: solid 4px;">
+								<h6>海峽沿海<span id="tsunami_W">0公尺</span></h6>
+							</div>
+						
+							<div id="tsunami_E_color" style="border-left: solid 4px;">
+								<h6>東部沿海<span id="tsunami_E">0公尺</span></h6>
+							</div>
+							<div id="tsunami_ES_color" style="border-left: solid 4px;">
+								<h6>東南部沿海<span id="tsunami_ES">0公尺</span></h6>
+							</div>
+							<div id="tsunami_WS_color" style="border-left: solid 4px;">
+								<h6>西南部沿海<span id="tsunami_WS">0公尺</span></h6>
+							</div>
+						</div>
+						<p id="tsunami_moreInfo" style="cursor: pointer;">點此瞭解更多海嘯資訊</p>
+					</div>
 				</div>
 			</div>
 			
