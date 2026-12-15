@@ -1,67 +1,83 @@
 <!DOCTYPE html>
-<html lang="zh" style="height:100%">
+<html lang="zh-Hant">
 <head>
-	<meta charset="utf-8" name="viewport" comtent="widch=device-widch,initial-scale=1.0" />
-	<title>RF-Monitor設定</title>
-	<script src="js/jquery.js"></script>
-	<script>if (typeof module === 'object') {window.jQuery = window.$ = module.exports;};</script>
-	<link href="css/bootstrap.min.css" rel="stylesheet" />
-	<link href="css/leaflet.css" rel="stylesheet" />
-	<script src="js/bootstrap.min.js"></script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>RFEQ 設定</title>
 	<style>
-		ul.nav-tabs li.nav-item a.nav-link {
-  			color: #FFF;
-		}
-		ul.nav-tabs li.nav-item a.active  {
-  			color: #FFF;
-			background-color: dodgerblue;
-		}
-		.header{
-			height:60px;
-			margin-top:10px;
-			margin-bottom: 50px;
-		}
-		.content{
-			color:#FFF;
-			height: calc(100% - 231px);
-			overflow-y:auto;
-		}
-		.center {
- 			display: block;
-  			margin-left: auto;
-  			margin-right: auto;
-  			width: 50%;
-		}
-		hr{
-  			border-top: 1px solid white;
-		}
-		.maincheckbox {
-			width: 20px; 
-			height: 20px;
-		}
-		.smallcheckbox {
-			width: 15px; 
-			height: 15px;
-		}
-		.bottom{
-			display:flex;
-			flex-direction: row;
-			flex-wrap: nowrap;
-			justify-content:right;
-			height:50px;
-		}
-		.ganhua{
-			position: absolute;
-			left:3px;
-			bottom:3px;
-			color:white;
-		}
-		.speaker{
-			width: 33px; 
-			height: 33px; 
-			vertical-align: middle;
-			cursor: pointer;
-		}
+	:root{color-scheme:dark;--bg:#101922;--panel:#192632;--line:#2b3b49;--muted:#a6b8c9;--accent:#75d5ff;--ink:#eff6fc}
+	*{box-sizing:border-box}
+	body{margin:0;display:grid;grid-template-columns:clamp(184px,24vw,232px) minmax(0,1fr);height:100vh;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft JhengHei UI",sans-serif}
+	aside,main{overflow:auto;scrollbar-width:thin;scrollbar-color:#425668 transparent}
+	aside{display:flex;flex-direction:column;background:#15212c;border-right:1px solid var(--line);padding:20px 12px 14px}
+	header,nav a,button,.item,.actions{display:flex;align-items:center;gap:12px}
+	header{font-weight:700;font-size:19px;padding:3px 12px 20px;gap:9px}
+	svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+	header svg{color:var(--accent);width:29px;height:29px}
+	nav{display:grid;gap:3px;padding-bottom:18px}
+	nav a{color:#c0cfdd;text-decoration:none;border-radius:8px;padding:9px 12px;white-space:nowrap}
+	nav a:hover,button:hover{background:#273b4b;color:white}
+	footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 3px 0}
+	footer button{width:100%}
+	main{padding:clamp(20px,4vw,48px)}
+	section{max-width:720px;display:none;margin:auto}
+	section:target,body:not(:has(section:target)) #normal{display:block}
+	body:not(:has(section:target)) nav a:first-child,
+	body:has(#normal:target) nav a[href="#normal"],
+	body:has(#place:target) nav a[href="#place"],
+	body:has(#ew:target) nav a[href="#ew"],
+	body:has(#stations:target) nav a[href="#stations"],
+	body:has(#weather:target) nav a[href="#weather"],
+	body:has(#sounds:target) nav a[href="#sounds"],
+	body:has(#sync:target) nav a[href="#sync"],
+	body:has(#others:target) nav a[href="#others"],
+	body:has(#drill:target) nav a[href="#drill"],
+	body:has(#about:target) nav a[href="#about"]{background:#203d50;color:var(--accent);box-shadow:inset 3px 0 var(--accent);font-weight:600}
+	h1{font-size:24px;margin:0 0 5px;line-height:1.35}
+	h2{font-size:14px;color:#bdd0df;margin:24px 0 8px 3px;font-weight:600}
+	p,small{color:var(--muted);margin:0;font-size:14px}
+	small{display:block;font-size:13px;margin-top:3px}
+	.box{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:13px}
+	h2+.box{margin-top:0}
+	.pad,.item{padding:16px 18px}
+	.item{justify-content:space-between}
+	.item+.item{border-top:1px solid var(--line)}
+	label.item,.item label,button,select,input[type=checkbox],input[type=range]{cursor:pointer}
+	.item:has(input[type=checkbox]):hover{background:#ffffff04;border-radius:12px}
+	.item span,.item label{flex:1;min-width:0}
+	.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+	.field{display:grid;gap:7px;font-size:14px;color:#d2dfeb;min-width:0}
+	.field+.field:not(.fields .field),.actions,.fields+.field,.field+.fields,.pad p+p{margin-top:16px}
+	input,textarea,select,button{font:inherit;color:var(--ink);background:#101b25;border:1px solid #395063;border-radius:8px;padding:8px 11px;min-width:0;max-width:100%}
+	.field input,textarea,.field select{width:100%}
+	textarea{resize:vertical}
+	input[type=number],input[inputmode]{font-variant-numeric:tabular-nums;font-size:16px}
+	:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+	input:invalid{border-color:#ff928f}
+	input[type=checkbox]{appearance:none;width:42px;height:24px;flex:none;margin:0;border:0;border-radius:20px;background:#516374;padding:3px;transition:background .15s}
+	input[type=checkbox]:before{content:"";display:block;border-radius:50%;width:18px;height:18px;background:white;transition:transform .15s}
+	input[type=checkbox]:checked{background:#269bbd}
+	input[type=checkbox]:checked:before{transform:translateX(18px)}
+	input[type=range]{accent-color:var(--accent);width:100%;padding:0;margin:12px 0 0}
+	.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+	button{justify-content:center;background:#243647;gap:7px;font-size:14px;font-weight:600}
+	.primary{background:var(--accent);border-color:transparent;color:#102331;padding-inline:20px}
+	.primary:hover{background:#a6e5ff;color:#102331}
+	.play{padding:5px 10px;font-size:13px}
+	.play svg{width:14px;height:14px}
+	#user{overflow-wrap:anywhere}
+	#login_failed{color:#ff9898;margin-top:10px}
+	#webhook_url_shindo_sokuho:not(:focus){-webkit-text-security:disc}
+	#about .pad{overflow-wrap:anywhere}
+	@media(max-width:700px){
+		main{padding:19px 14px}aside{padding-inline:7px}.item,.pad{padding:14px}.item{gap:8px}
+		.item:has(select){align-items:stretch;flex-direction:column}
+	}
+	@media(max-width:550px){
+		body{display:flex;flex-direction:column}aside{display:grid;grid-template-columns:1fr auto;flex:none;padding:8px;border:0}
+		header,footer{margin:0;padding:0 5px;border:0}footer{grid-area:1/2}nav{display:flex;grid-column:1/-1;overflow:auto;padding:7px 0 3px}
+		nav a{padding:7px 10px;font-size:14px;gap:6px}main{flex:1}.fields{grid-template-columns:1fr}
+	}
 	</style>
 	<script>
 		function playAudio_eew2(audio){
@@ -86,222 +102,119 @@
 		}
 	</script>
 </head>
-<body style="background-color:#2B2B2B;color: white;height: 100%;">
-	<h6 style="color: #2B2B2B;text-decoration:line-through">偽娘萬歲</h6>
-	<div class="container header">
-		<ul class="nav nav-tabs">
-			<li class="nav-item"><a href="#normal" data-toggle="tab" class="nav-link active"><p>一般</p></a></li>
-			<li class="nav-item"><a href="#ew" data-toggle="tab" class="nav-link"><p>即時資訊</p></a></li>
-			<li class="nav-item"><a href="#sounds" data-toggle="tab" class="nav-link"><p>音效</p></a></li>
-			<li class="nav-item"><a href="#sync" data-toggle="tab" class="nav-link"><p>連動</p></a></li>
-			<li class="nav-item"><a href="#others" data-toggle="tab" class="nav-link"><p>系統</p></a></li>
-			<li class="nav-item"><a href="#about" data-toggle="tab" class="nav-link"><p>關於RF-monitor</p></a></li>
-		</ul>
-	</div>
-	
-	<div class="tab-content content">
-		<!--即時資訊-->
-		<div class="container tab-pane active" id="normal">
-			<div style="margin-left: 50px;">
-				<h4>帳戶資料</h4>
-					<div id="login_success" style="display: block;">
-						<p style='font-size: 22px;'>已登入 登入身分:<span id="user"></span></p>
-						<button id="logout" name="logout" type="button" class="btn btn-primary" style="margin-right: 20px; ">登出</button>
-					</div>
-					<div id="login_options" style="display: none;">
-						<form>
-							<label for="email">
-								<p class="lang_CNT" style='font-size: 22px;color: white;'>電子郵件信箱</p>
-							</label>
-							<input type="text" value="" id="email" name="email" style="width:200px">
-							<br>
-							<label for="password">
-								<p class="lang_CNT" style='font-size: 22px;color: white;'>密碼</p>
-							</label>
-							<input type="password" value="" id="password" name="password" style="width:200px">
-							<br>
-							<!--<h6 style="color: white;">沒有帳號? 現在註冊，完全免費</h6>-->
-							<h6 class="lang_CNT" id="login_failed" style="color:red;display: none;">登入失敗，請檢查帳密是否正確</h6>
-							<div style="display: flex; flex-wrap: nowrap;">
-								<button id="login_btn" type="button" class="btn btn-primary" style="margin-right: 20px;">
-									登入
-								</button>
-								<button id="register_btn" type="button" class="btn btn-secondary" style="margin-right: 20px;">
-									註冊
-								</button>
-							</div>
-							
-						</form>
-					</div>
-					<hr/>
-					<h4>語言</h4>
-					<select id="language" disabled>
-						<option value="lang_CNT">繁體中文</option>
-						<option value="lang_ENG">English</option>
-						<option value="lang_CNS">简体中文</option>
-						<option value="lang_JP">日本語</option>
-					</select>
-					<hr/>
-					<h4>選擇伺服器</h4>
-					<select id="server_url">
+<body>
+<aside>
+	<header><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>RFEQ 設定</header>
+	<nav aria-label="設定分類">
+		<a href="#normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg>帳號與伺服器</a>
+		<a href="#place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>所在地與顯示</a>
+		<a href="#ew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>地震速報</a>
+		<a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8m-4 0h8M9 5a7 7 0 0 0 0 12M15 5a7 7 0 0 1 0 12M6 2Q-3 11 6 20M18 2q9 9 0 18M14 11a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>即時觀測網</a>
+		<a href="#weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8Z"/></svg>天氣與颱風</a>
+		<a href="#sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M19 5q7 7 0 14"/></svg>音效</a>
+		<a href="#sync"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5"/></svg>Discord 通知</a>
+		<a href="#others"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H3ZM12 17v4m-5 0h10"/></svg>系統</a>
+		<a href="#drill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 8v8l6-4Z"/></svg>地震速報模擬</a>
+		<a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.5"/></svg>關於 RFEQ</a>
+	</nav>
+	<footer><button id="restart" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重新啟動</button></footer>
+</aside>
+<main>
+	<section id="normal">
+		<h1>帳號與伺服器</h1>
+		<p>接收 RFPLUS 速報需要進階帳號。其他功能可直接使用。</p>
+
+		<h2>RFEQ 帳號</h2>
+		<div class="box pad">
+			<div id="login_success" style="display:none">
+				<small>已登入</small><strong id="user"></strong>
+				<div class="actions"><button type="button" id="logout">登出</button></div>
+			</div>
+			<div id="login_options">
+				<label class="field">電子郵件<input type="email" id="email" name="email" autocomplete="username" placeholder="name@example.com"></label>
+				<label class="field">密碼<input type="password" id="password" name="password" autocomplete="current-password"></label>
+				<p id="login_failed" role="alert" style="display:none">登入失敗，請確認電子郵件與密碼。</p>
+				<div class="actions"><button type="button" class="primary" id="login_btn">登入</button><button type="button" id="register_btn">註冊帳號</button></div>
+			</div>
+		</div>
+		<h2>伺服器</h2>
+		<div class="box">
+			<label class="item"><span>資料來源<small>一般使用建議選擇自動。</small></span><select id="server_url">
 						<option value="rptes.com">rptes.com(自動)</option>
 						<option value="server1.rptes.com">server1.rptes.com(台南永康)</option>
 						<option value="server2.rptes.com">server2.rptes.com(新竹竹北)</option>
-					</select>
-					<hr/>
+					</select></label>
+		</div>
+	</section>
+	<section id="place">
+		<h1>所在地與顯示</h1>
+		<p>所在地用於計算當地預估震度與 S 波抵達倒數。</p>
+
+		<h2>所在地</h2>
+		<div class="box pad fields">
+			<label class="field">緯度（北緯）<input type="text" inputmode="decimal" id="userlat"></label>
+			<label class="field">經度（東經）<input type="text" inputmode="decimal" id="userlon"></label>
+		</div>
+		<h2>主視窗</h2>
+		<div class="box">
+			<label class="item"><span>收到地震速報時彈出視窗<small>在背景執行時也會顯示主視窗。</small></span><input type="checkbox" value="" id="enable_window_popup" name="enable_window_popup"></label>
+			<div class="item"><label>即時資訊面板不透明度<small>數值越低，越容易看見面板下方的地圖。</small>
+				<input type="range" id="opacity" name="opacity" min="0" max="1" step="0.01">
+				<span class="scale"><span>0%</span><span style="text-align:center">50%</span><span style="text-align:right">100%</span></span>
+			</label></div>
+		</div>
+	</section>
+	<section id="ew">
+		<h1>地震速報</h1>
+		<p>選擇主視窗要顯示的速報來源與警報類型。</p>
+		<h2>速報來源</h2>
+		<div class="box">
+			<label class="item"><span>台灣地震速報<small>中央氣象署（CWA）發布。</small></span><input type="checkbox" value="" id="enable_eew_tw" name="enable_eew_tw"></label>
+			<label class="item"><span>RFPLUS 參與式地震預警<small>由 RFEQ 觀測網發布，需使用進階帳號。</small></span><input type="checkbox" value="" id="enable_RFPLUS" name="enable_RFPLUS"></label>
+			<label class="item"><span>日本緊急地震速報<small>日本防災科研（NIED）與日本氣象廳（JMA）。</small></span><input type="checkbox" value="" id="enable_eew_jp" name="enable_eew_jp"></label>
+		</div>
+		<h2>其他警報與演練</h2>
+		<div class="box">
+			<label class="item"><span>海嘯警訊與警報<small>中央氣象署發布。</small></span><input type="checkbox" value="" id="enable_tsunami" name="enable_tsunami"></label>
+			<label class="item"><span>顯示演練與測試報<small>演練時間會在官方 Discord 公告。</small></span><input type="checkbox" value="" id="enable_eew_test" name="enable_eew_test"></label>
+		</div>
+	</section>
+	<section id="stations">
+		<h1>即時觀測網</h1>
+		<p>在地圖上查看 RF-sensor 測站回傳的即時震動資訊。</p>
+		<div class="box">
+			<label class="item"><span>顯示即時測站<small>在地圖上標示測站位置。</small></span><input type="checkbox" value="" id="enable_PGA" name="enable_PGA"></label>
+			<label class="item"><span>閃爍標示震動範圍<small>偵測到震動時，以震度顏色標示測站周圍半徑 20 公里的區域。</small></span><input type="checkbox" value="" id="enable_warningArea" name="enable_warningArea"></label>
+		</div>
+	</section>
+	<section id="weather">
+		<h1>天氣與颱風</h1>
+		<p>選擇要顯示的中央氣象署天氣資訊。</p>
+		<div class="box">
+			<label class="item"><span>天氣警特報<small>顯示目前發布的天氣警報與特報。</small></span><input type="checkbox" value="" id="enable_weather" name="enable_weather"></label>
+			<label class="item"><span>颱風資訊<small>顯示颱風路徑與暴風範圍。</small></span><input type="checkbox" value="" id="enable_typhoon" name="enable_typhoon"></label>
+			<label class="item"><span>顯示過去的暴風範圍<small>關閉後可減少歷史路徑上的重疊標示。</small></span><input type="checkbox" value="" id="enable_ty_analysis" name="enable_ty_analysis"></label>
+		</div>
+	</section>
+	<section id="sounds">
+		<h1>音效</h1>
+		<p>可在「地震速報模擬」測試主視窗與音效。</p>
+		<h2>地震速報</h2>
+		<div class="box">
+			<div class="item">
+				<label for="enable_tw_eew_sound">速報警示音<small>適用於中央氣象署與 RFPLUS 速報。</small></label>
+				<button class="play" type="button" aria-label="試聽速報警示音" onclick="event.preventDefault();playAudio_eew(['audio/tw/eew/new/EEW.mp3'])"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>試聽</button>
+				<input type="checkbox" value="" id="enable_tw_eew_sound" name="enable_tw_eew_sound">
+			</div>
+			<div class="item">
+				<label for="enable_eew_tw_read">朗讀預估震度<small>需同時開啟速報警示音。</small></label>
+				<button class="play" type="button" aria-label="試聽朗讀預估震度" onclick="event.preventDefault();playAudio_eew(['audio/tw/eew/new/EEW.mp3','audio/tw/eew/new/4.mp3'])"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg>試聽</button>
+				<input type="checkbox" value="" id="enable_eew_tw_read" name="enable_eew_tw_read" style='margin-bottom: 0px;'>
 			</div>
 		</div>
-		<div class="container tab-pane" id="ew">
-			<!--<img src="images/setting_left_mid.png" class="center">-->
-			<div style="margin-left: 50px;">
-					<h4>所在地</h4>
-					<label for="lat">
-						<p style='font-size: 22px;'>緯度</p>
-					</label>
-					<input type="text" id="userlat">
-					<label for="lon">
-						<p style='font-size: 22px;'>經度</p>
-					</label>
-					<input type="text" id="userlon">
-					<br>
-					
-					<input class="maincheckbox" type="checkbox" value="" id="enable_window_popup" name="enable_window_popup">
-					<label for="enable_window_popup">
-						<p style='font-size: 22px;'>有地震速報時彈出視窗</p>
-					</label>
-					<br>
-					
-					<label for="opacity">
-						<p style='font-size: 22px;'>即時資訊列表透明度</p>
-					</label>
-					<input type="number" value="" id="opacity" name="opacity" style="width:50px" min="0" max="1" step="0.1">
-					<hr/>
-					<h4>即時地震資訊</h4>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_eew_tw" name="enable_eew_tw">
-					<label for="enable_eew_tw">
-						<p style='font-size: 22px;'>顯示台灣地震速報(發布單位:CWA)</p>
-					</label>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_eew_jp" name="enable_eew_jp">
-					<label for="enable_eew_jp">
-						<p style='font-size: 22px;'>顯示日本地震速報(發布單位:NIED/JMA)</p>
-					</label>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_RFPLUS" name="enable_RFPLUS">
-					<label for="enable_RFPLUS">
-						<p style='font-size: 22px;margin-bottom: 1px;'>顯示參與式進階地震速報(RFPLUS)(發布單位:RFEQ)</p>
-					</label>
-					<br>
-					<h6>您必須是進階帳號才會顯示RFPLUS地震速報</h6>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_eew_test" name="enable_eew_test">
-					<label for="enable_eew_test">
-						<p style='font-size: 22px;margin-bottom: 1px;'>顯示地震速報演練/測試報</p>
-					</label>
-					<br>
-					<h6>如有演練將於官方Discord公告</h6>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_tsunami" name="enable_tsunami">
-					<label for="enable_tsunami">
-						<p style='font-size: 22px;'>顯示海嘯警訊、警報(發布單位:CWA)</p>
-					</label>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_wave" name="enable_wave" disabled>
-					<label for="enable_wave">
-						<p style='font-size: 22px;'>顯示測站波型(功能暫時停用)</p>
-					</label>
-					<hr/>
-					<!------------>
-					<h4>RFEQ即時觀測網</h4>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_PGA" name="enable_PGA">
-					<label for="enable_PGA">
-						<p style='font-size: 22px;'>顯示RF-sensor即時測站</p>
-					</label>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_warningArea" name="enable_warningArea">
-					<label for="enable_warningArea">
-						<p style='font-size: 22px;margin-bottom: 1px;'> 震動檢測時，測站點會以震度顏色將測站顯眼標記</p>
-					</label>
-					<br>
-					<h6 style="margin-bottom: 30px;">標記方式為以測站為圓心，在地圖上半徑20公里內閃爍震度顏色</h6>
-					<hr/>
-					<h4>天氣警特報</h4>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_weather" name="enable_weather">
-					<label for="enable_weather">
-						<p style='font-size: 22px;'>顯示天氣警特報</p>
-					</label>
-					<br>
-					<input class="maincheckbox" type="checkbox" value="" id="enable_typhoon" name="enable_typhoon">
-					<label for="enable_typhoon">
-						<p style='font-size: 22px;'>顯示颱風情報</p>
-					</label>
-					<br>
-					<input class="maincheckbox" style="margin-bottom: 1px;" type="checkbox" value="" id="enable_ty_analysis" name="enable_ty_analysis">
-					<label for="enable_ty_analysis">
-						<p style='font-size: 22px;margin-bottom: 1px;'>顯示颱風過去時間的暴風範圍</p>
-					</label>
-					<br>
-					<h6>如果畫面因颱風路徑而過於雜亂，可考慮關閉此選項</h6>
-					<hr/>
-					<div style="display: block;">
-					<h4>地震速報模擬</h4>
-					<label for="EEWsim_magnitude">
-						<p style='font-size: 22px;'>發布單位</p>
-					</label>
-					<select name="EEWsim_unit" id="EEWsim_unit">
-						<option value="TWEEW">中央氣象署地震預警</option>
-						<option value="RFPLUS3">RPTeS自研參與式地震預警</option>
-					</select>
-					<br>
-					<label for="EEWsim_magnitude">
-						<p style='font-size: 22px;'>規模</p>
-					</label>
-					<input type="number" value="" id="EEWsim_magnitude" name="EEWsim_magnitude" style="width:50px" min="0.1" max="10" step="0.1">
-					<br>
-					<label for="EEWsim_depth">
-						<p style='font-size: 22px;'>深度</p>
-					</label>
-					<input type="number" value="" id="EEWsim_depth" name="EEWsim_depth" style="width:50px" min="0" max="1000" step="1">
-					<br>
-					<label for="EEWsim_lat">
-						<p style='font-size: 22px;'>震央緯度</p>
-					</label>
-					<input type="number" value="" id="EEWsim_lat" name="EEWsim_lat" style="width:50px" min="20" max="55" step="0.01">
-					<br>
-					<label for="EEWsim_lon">
-						<p style='font-size: 22px;'>震央經度</p>
-					</label>
-					<input type="number" value="" id="EEWsim_lon" name="EEWsim_lon" style="width:50px" min="115" max="160" step="0.01">
-					<br>
-					<button id="EEWsim" type="button" class="btn btn-primary" style="margin-right: 20px; ">開始模擬</button>
-					</div>
-			</div>
-		</div>
-		<!--地震報告-->
-		<div class="container tab-pane" id="sounds">
-			<div style="margin-left: 50px;">
-				<h4>緊急地震速報音效</h4>
-				<input style="display: none;" class="maincheckbox" type="checkbox" value="" id="enable_jp_eew_sound" name="enable_jp_eew_sound">
-				<label for="enable_jp_eew_sound" style="display: none;">
-					<p style='font-size: 22px;'>日本地震速報音效(NIED)<img src="images/speaker.png" class="speaker" onclick="event.preventDefault();playAudio_eew(['audio/tw/eew/new/EEW.mp3'])"></p>
-				</label>
-				<br>
-				<input class="maincheckbox" type="checkbox" value="" id="enable_tw_eew_sound" name="enable_tw_eew_sound">
-				<label for="enable_tw_eew_sound">
-					<p style='font-size: 22px;'>台灣地震速報音效(CWA/RFPLUS)<img src="images/speaker.png" class="speaker" onclick="event.preventDefault();playAudio_eew(['audio/tw/eew/new/EEW.mp3'])"></p>
-				</label>
-				<br>
-				<input class="maincheckbox" type="checkbox" value="" id="enable_eew_tw_read" name="enable_eew_tw_read" style='margin-bottom: 0px;'>
-				<label for="enable_eew_tw_read" style='margin-bottom: 0px;'>
-					<p style='font-size: 22px;'>朗讀預計震度</p>
-				</label>
-				<h6>需要同時打開台灣地震速報音效，才會朗讀預計震度</h6>
-				<h6>音效設定完成後，可利用即時資訊->地震速報模擬進行音效測試</h6>
-				<hr/>
-				<h4>即時測站震度音效</h4>
-				
-				<p style='font-size: 22px;'>震度音效播放最小震度</p>
-				<select id="shindo_threshold">
+		<h2>即時觀測網</h2>
+		<div class="box">
+			<label class="item"><span>測站震度提示音<small>選擇播放提示音的最低震度。</small></span><select id="shindo_threshold">
 					<option value="0">全部</option>
 					<option value="1">1級</option>
 					<option value="2">2級</option>
@@ -312,83 +225,81 @@
 					<option value="6-">6弱</option>
 					<option value="6+">6強</option>
 					<option value="7">7級</option>
-				</select>
-				<hr/>
-				
-			</div>
+				</select></label>
 		</div>
-		<div class="container tab-pane" id="sync">
-			<div style="margin-left: 50px;">
-				<h3>Discord Webhook</h3>
-				<label for="webhook_url_shindo_sokuho">
-					<p style='font-size: 22px;margin-bottom: 0;'>震度速報webhook連結</p>
-				</label>
-				<input type="text" id="webhook_url_shindo_sokuho" style="width: 300px;">
-				<br>
-				<p style='font-size: 22px;'>震度速報標頭(顯示於震度速報內文前面)</p>
-				<textarea id="webhook_header_shindo_sokuho" style="width: 300px;height: 100px;"></textarea>
-				<h6 style='margin-bottom: 10px;'>震度速報會於地震結束後發送</h6>
-				<hr>
-			</div>
+	</section>
+	<section id="sync">
+		<h1>Discord 通知</h1>
+		<p>地震結束後，將測站震度速報傳送到指定的 Discord 頻道。</p>
+
+		<div class="box pad">
+			<label class="field">Webhook 網址<input type="text" id="webhook_url_shindo_sokuho" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/…"></label>
+			<small>留空即可停用。編輯時會顯示完整網址，請避免在分享畫面時開啟。</small>
+			<label class="field" style="margin-top:16px">訊息開頭<textarea id="webhook_header_shindo_sokuho" rows="4" placeholder="顯示在震度速報內文之前的文字"></textarea></label>
 		</div>
-		<div class="container tab-pane" id="others">
-			<div style="margin-left: 50px;">
-				<input class="maincheckbox" type="checkbox" value="" id="enable_notification" name="enable_notification">
-				<label for="enable_notification">
-					<p style='font-size: 22px; margin-bottom: 1px;'>顯示系統通知</p>
-				</label>
-				<p style="font-size: 15px;">Windows也需開啟通知才會正確顯示</p>
-				<br>
-				<input class="maincheckbox" type="checkbox" value="" id="enable_autoupdate" name="enable_autoupdate">
-				<label for="enable_autoupdate">
-					<p style='font-size: 22px; margin-bottom: 1px;'>自動下載更新</p>
-				</label>
-				<p style="font-size: 15px;">更新下載完成後，需要重新啟動RFEQ</p>
-				<br>
-				<input class="maincheckbox" type="checkbox" value="" id="enable_autolaunch" name="enable_autolaunch">
-				<label for="enable_autolaunch">
-					<p style='font-size: 22px;margin-bottom: 1px;'>開機自啟動</p>
-				</label>
-				<p style='font-size: 15px;'>忘記開RF-monitor的人必備</p>
-				<br>
-				<input  class="maincheckbox" type="checkbox" value="" id="enable_gpu" name="enable_gpu">
-				<label for="enable_gpu" style='margin-bottom: 0px;'>
-					<p style='font-size: 22px;margin-bottom: 1px;'>硬體加速(建議開啟)</p>
-					
-				</label>
-				<p style='font-size: 15px;'>開啟後如有如有卡頓可關閉此選項</p>
-				<br>
-				<input  class="maincheckbox" type="checkbox" value="" id="minimize_to_tray" name="minimize_to_tray">
-				<label for="minimize_to_tray" style='margin-bottom: 0px;'>
-					<p style='font-size: 22px;margin-bottom: 1px;'>視窗最小化到工具欄</p>
-				</label>
-				<p style='font-size: 15px;'>關閉視窗後不會關閉程式，仍可在工具欄快速開啟</p>
-			</div>
+	</section>
+	<section id="others">
+		<h1>系統</h1>
+		<p>管理 Windows 通知、程式啟動與背景執行方式。</p>
+		<div class="box">
+			<label class="item"><span>系統通知<small>請同時允許 Windows 顯示 RFEQ 通知。</small></span><input type="checkbox" value="" id="enable_notification" name="enable_notification"></label>
+			<label class="item"><span>開機時自動啟動<small>登入 Windows 後自動開啟 RFEQ。</small></span><input type="checkbox" value="" id="enable_autolaunch" name="enable_autolaunch"></label>
+			<label class="item"><span>關閉視窗時縮到系統匣<small>程式會繼續在背景接收速報。</small></span><input  type="checkbox" value="" id="minimize_to_tray" name="minimize_to_tray"></label>
 		</div>
-		<div class="container tab-pane" id="about">
-			<div class="center">
-				<h4>RPTeS</h4>
-				<h5>作者:楊喚宇 dc:rexi0227</h5>
-				<hr/>
-				<h4>特別感謝</h4>
-				<h5>地牛記錄小組TWERG</h5>
-				<h5>中央氣象署</h5>
-				<h5>ExpTech</h5>
-				<hr/>
-				<h5>加入RPTeS discord社群:</h5>
-				<h5>https://discord.gg/Gqt3WhrQpd</h5>
-				<hr/>
-				<p>ver.3.4.0-pre4  資料僅供參考，可能會有所誤差，實際應以中央氣象署所最終公布資料為準</p>
-				<p>意見反應、Bug回報 請聯繫rexis0227@gmail.com</p>
-				<p>地震報告、天氣警特報、颱風資訊資料來源:中央氣象署</p>
-			</div>
+		<h2>更新與效能</h2>
+		<div class="box">
+			<label class="item"><span>自動下載更新<small>下載完成後，重新啟動 RFEQ 套用更新。</small></span><input type="checkbox" value="" id="enable_autoupdate" name="enable_autoupdate"></label>
+			<label class="item"><span>硬體加速<small>建議開啟。若畫面卡頓，可嘗試關閉並重新啟動。</small></span><input  type="checkbox" value="" id="enable_gpu" name="enable_gpu"></label>
 		</div>
-	</div>
-	<hr/>
-	<footer class="bottom">
-		<!--<h6 class="ganhua">每日一幹話:「<span id="ganhua"></span>」</h6>-->
-		<button id="restart" type="button" class="btn btn-primary" style="margin-right: 20px;">重新啟動</button>
-	</footer>
-	<script src="./setting.js" type="module"></script>
+	</section>
+	<section id="drill">
+		<h1>地震速報模擬</h1>
+		<p>在主視窗模擬地震速報，測試警示畫面、音效與倒數。</p>
+		<div class="box pad">
+			<label class="field">發布單位<select name="EEWsim_unit" id="EEWsim_unit">
+						<option value="TWEEW">中央氣象署地震預警</option>
+						<option value="RFPLUS3">RPTeS自研參與式地震預警</option>
+					</select></label>
+			<div class="fields">
+				<label class="field">規模<input type="number" value="6.0" id="EEWsim_magnitude" name="EEWsim_magnitude" min="0.1" max="10" step="0.1"></label>
+				<label class="field">深度（公里）<input type="number" value="15" id="EEWsim_depth" name="EEWsim_depth" min="0" max="1000" step="1"></label>
+				<label class="field">震央緯度<input type="number" value="24.05" id="EEWsim_lat" name="EEWsim_lat" min="20" max="55" step="0.01"></label>
+				<label class="field">震央經度<input type="number" value="121.70" id="EEWsim_lon" name="EEWsim_lon" min="115" max="160" step="0.01"></label>
+
+			</div>
+			<div class="actions"><button type="button" id="EEWsim" class="primary">開始模擬</button></div>
+			<small>模擬可能播放警示音，請先確認音量。</small>
+		</div>
+	</section>
+	<section id="about">
+		<h1>關於 RFEQ</h1>
+		<p>版本 3.4.0-pre4</p>
+
+		<h2>開發與聯絡</h2>
+		<div class="box pad">
+			<strong>RPTeS · 楊喚宇</strong>
+			<p>Discord　rexi0227</p>
+			<p>社群邀請　https://discord.gg/Gqt3WhrQpd<br>意見與錯誤回報　rexis0227@gmail.com</p>
+		</div>
+		<h2>資料來源與致謝</h2>
+		<div class="box pad">
+			<p>地震報告、天氣警特報及颱風資訊由中央氣象署提供。</p>
+			<p>特別感謝地牛記錄小組 TWERG、中央氣象署與 ExpTech。</p>
+			<p>資料僅供參考，實際情況以中央氣象署最終公布的資料為準。</p>
+		</div>
+	</section>
+</main>
+<!-- 保留原版 setting.js 初始化所需的停用欄位 -->
+<div hidden>
+	<select id="language" disabled>
+						<option value="lang_CNT">繁體中文</option>
+						<option value="lang_ENG">English</option>
+						<option value="lang_CNS">简体中文</option>
+						<option value="lang_JP">日本語</option>
+					</select>
+	<input type="checkbox" value="" id="enable_wave" name="enable_wave" disabled>
+	<input type="checkbox" value="" id="enable_jp_eew_sound" name="enable_jp_eew_sound">
+</div>
+<script src="./setting.js" type="module"></script>
 </body>
 </html>
