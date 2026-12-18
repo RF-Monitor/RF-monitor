@@ -385,6 +385,7 @@ class EEWTWUI {
     constructor() {
         this.dom = null; // 存放對應這筆 eew 的 DOM 節點
     }
+    
     init(alert) {
         // UI
         const container = document.getElementById("eew_list");
@@ -409,7 +410,7 @@ class EEWTWUI {
 								<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 								<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 								<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-								<img id="eew_tw_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+								<img id="eew_tw_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 							</div>
 							<div style="width:160px;margin-left: 10px">
 								<div>
@@ -426,6 +427,7 @@ class EEWTWUI {
 								</div>
 							</div>
 						</div>
+						${this.renderLocalShindo(alert)}
 					
         `;
 
@@ -452,7 +454,7 @@ class EEWTWUI {
 								<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 								<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 								<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-								<img id="eew_tw_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+								<img id="eew_tw_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 							</div>
 							<div style="width:160px;margin-left: 10px">
 								<div>
@@ -469,8 +471,19 @@ class EEWTWUI {
 								</div>
 							</div>
 						</div>
+						${this.renderLocalShindo(alert)}
 					
         `;
+    }
+    renderLocalShindo(alert) {
+        const local = String(alert.localshindo ?? "");
+        const icon = /^(?:[0-4]|[56][+-]|7)$/.test(local)
+            ? `<img class="eew-local-icon" src="shindo_icon/selected/${local}.png" alt="${local}">`
+            : '<span class="eew-intensity-empty" aria-label="無資料">—</span>';
+        return `<div class="eew-local-row" title="依設定位置預估的震度">
+                    <span>本地震度</span>
+                    ${icon}
+                </div>`;
     }
     end(){
         if (!this.dom) return;

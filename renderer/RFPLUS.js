@@ -430,7 +430,6 @@ class RFPLUSUI {
             reportNumText = "測試";
         }
         if(alert.type == "RFPLUS3" || alert.type == "eew-test"){
-            /*
             div.innerHTML = `
 					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
 						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${alert.report_num}報)</h4>
@@ -441,35 +440,7 @@ class RFPLUSUI {
 							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
-						</div>
-						<div style="width:160px;margin-left: 10px">
-							<div>
-								<h4 style='color:white'>
-									${alert.center.cname}
-								</h4>
-								<h6 style='color:white'>
-									${formatTimestamp(alert.time)}
-								</h6>
-							</div>
-							<div class="RFPLUS3_maindown">
-								<div class="RFPLUS3_scale"><h4>M${alert.scale.toFixed(1)}</h4></div>
-								<div class="RFPLUS3_depth"><h4>${alert.center.depth}KM</span></h4></div>
-							</div>
-						</div>
-					</div>
-            `*/
-            div.innerHTML = `
-					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${alert.report_num}報)</h4>
-					</div>
-					<div class="RFPLUS_main_box">
-						<div style="width:70px">
-							<h6 class='lang_CNT' align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
-							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+							<img id="RFPLUS3_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 						</div>
 						<div style="width:160px;margin-left: 10px">
 							<div>
@@ -487,6 +458,7 @@ class RFPLUSUI {
 							</div>
 						</div>
 					</div>
+					${this.renderLocalShindo(alert)}
             `
         }else{
             div.innerHTML = `
@@ -499,7 +471,7 @@ class RFPLUSUI {
 							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+							<img id="RFPLUS3_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 						</div>
 						<div style="width:160px;margin-left: 10px">
 							<div>
@@ -515,33 +487,7 @@ class RFPLUSUI {
 							</div>
 						</div>
 					</div>
-            `
-            div.innerHTML = `
-					<div id="RFPLUS3_status_box" class="RFPLUS_status_box">
-						<h4 style='color:white;background-color: orange;'>RFPLUS警報(第${reportNumText}報)</h4>
-					</div>
-					<div class="RFPLUS_main_box">
-						<div style="width:70px">
-							<h6 class='lang_CNT' align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
-							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
-						</div>
-						<div style="width:160px;margin-left: 10px">
-							<div>
-								<h4 style='color:white'>
-									${alert.center.cname}
-								</h4>
-								<h6 style='color:white'>
-									${formatTimestamp(alert.time)}
-								</h6>
-							</div>
-							<div class="RFPLUS3_maindown">
-								<h4>無震央參數</h4>
-							</div>
-						</div>
-					</div>
+					${this.renderLocalShindo(alert)}
             `
         }
         
@@ -568,7 +514,7 @@ class RFPLUSUI {
 							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+							<img id="RFPLUS3_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 						</div>
 						<div style="width:160px;margin-left: 10px">
 							<div>
@@ -585,6 +531,7 @@ class RFPLUSUI {
 							</div>
 						</div>
 					</div>
+					${this.renderLocalShindo(alert)}
             `
         }else{
             this.dom.innerHTML = `
@@ -597,7 +544,7 @@ class RFPLUSUI {
 							<h6 class='lang_ENG' align="center" style="margin-bottom: 2px;">max int.</h6>
 							<h6 class='lang_JP' align="center" style="margin-bottom: 2px;">最大震度</h6>
 							<h6 class='lang_CNS'  align="center" style="margin-bottom: 2px;">最大震度</h6>
-							<img id="RFPLUS3_maxshindo" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
+							<img id="RFPLUS3_maxshindo" class="eew-max-icon" style="width:70px" src="shindo_icon/selected/${alert.max_shindo}.png">
 						</div>
 						<div style="width:160px;margin-left: 10px">
 							<div>
@@ -613,8 +560,19 @@ class RFPLUSUI {
 							</div>
 						</div>
 					</div>
+					${this.renderLocalShindo(alert)}
             `
         }
+    }
+    renderLocalShindo(alert) {
+        const local = String(alert.localshindo ?? "");
+        const icon = /^(?:[0-4]|[56][+-]|7)$/.test(local)
+            ? `<img class="eew-local-icon" src="shindo_icon/selected/${local}.png" alt="${local}">`
+            : '<span class="eew-intensity-empty" aria-label="無資料">—</span>';
+        return `<div class="eew-local-row" title="依設定位置預估的震度">
+                    <span>本地震度</span>
+                    ${icon}
+                </div>`;
     }
     end(){
         if (!this.dom) return;

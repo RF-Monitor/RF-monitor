@@ -1031,16 +1031,16 @@
 			border:1px solid rgba(255,255,255,.13);
 			border-radius:9px;
 		}
-		#eew_list > div:has(img[src$="/0.png" i]){--eew-level:#7f8e9c;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/1.png" i]){--eew-level:#cfe3ee;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/2.png" i]){--eew-level:#3b8ad8;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/3.png" i]){--eew-level:#2da86a;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/4.png" i]){--eew-level:#e3c22f;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/5-.png" i]){--eew-level:#f2902b;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/5+.png" i],img[src$="/5%2B.png" i]){--eew-level:#e9581f;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/6-.png" i]){--eew-level:#d42b2b;--eew-ink:#101923;}
-		#eew_list > div:has(img[src$="/6+.png" i],img[src$="/6%2B.png" i]){--eew-level:#9c1b3e;--eew-ink:#fff;}
-		#eew_list > div:has(img[src$="/7.png" i]){--eew-level:#6c2b8e;--eew-ink:#fff;}
+		#eew_list > div:has(img.eew-max-icon[src$="/0.png" i]){--eew-level:#7f8e9c;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/1.png" i]){--eew-level:#cfe3ee;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/2.png" i]){--eew-level:#3b8ad8;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/3.png" i]){--eew-level:#2da86a;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/4.png" i]){--eew-level:#e3c22f;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/5-.png" i]){--eew-level:#f2902b;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/5+.png" i],img.eew-max-icon[src$="/5%2B.png" i]){--eew-level:#e9581f;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/6-.png" i]){--eew-level:#d42b2b;--eew-ink:#101923;}
+		#eew_list > div:has(img.eew-max-icon[src$="/6+.png" i],img.eew-max-icon[src$="/6%2B.png" i]){--eew-level:#9c1b3e;--eew-ink:#fff;}
+		#eew_list > div:has(img.eew-max-icon[src$="/7.png" i]){--eew-level:#6c2b8e;--eew-ink:#fff;}
 
 		#eew_list > [data-eew-source]::before{
 			content:attr(data-eew-source);
@@ -1091,6 +1091,16 @@
 		#eew_list :is(.eew_jp_maindown,.eew_tw_maindown,.RFPLUS3_maindown) h4{
 			color:#d8ebff;font-size:13px;font-variant-numeric:tabular-nums;
 		}
+
+		#eew_list .eew-local-row{
+			grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;
+			padding:6px 14px;border-top:1px solid rgba(255,255,255,.13);
+			background:rgba(255,255,255,.035);color:#f4f7fb;font-size:14px;font-weight:700;
+		}
+		#eew_list .eew-local-icon,#eew_list .eew-intensity-empty{
+			display:grid;place-items:center;width:36px;height:36px;border-radius:6px;
+		}
+		#eew_list .eew-intensity-empty{background:rgba(255,255,255,.08);color:#c3cfdb;}
 
 		/* 速報、PGA 和海嘯共用面板外觀 */
 		#page1 > .left > :is(.RF,.tsunami){
