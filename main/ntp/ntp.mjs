@@ -1,3 +1,4 @@
+const config = require('../../config/index');
 let ntpOffset = 0;
 let syncing = false;
 
@@ -5,7 +6,7 @@ let syncing = false;
  * 同步 NTP
  */
 export async function syncNTP({
-  url = 'https://rptes.com/ntp',
+  url = `https://${config.get("server_url")}/ntp`,
   retryDelay = 1000,
   timeout = 5000,
   maxAttempts = 3
